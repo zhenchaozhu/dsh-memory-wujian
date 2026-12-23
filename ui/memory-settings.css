@@ -1,0 +1,110 @@
+/* The settings page's styles. Every class starts with jzt-mem-; colours come only from the
+ * client's agreed CSS variables: --accent, --accent-hover, --text, --muted, --text-disabled,
+ * --line, --page, --surface, --soft, --danger, --danger-soft, --warning-text, --warning-soft,
+ * and --jzt-mem-overlay (the dialog backdrop; the client has none, so it carries a fallback). */
+.jzt-mem-page { display: grid; gap: 16px; color: var(--text); font-size: 14px; line-height: 1.5; }
+.jzt-mem-page h2, .jzt-mem-page h3, .jzt-mem-page p { margin: 0; }
+.jzt-mem-header, .jzt-mem-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.jzt-mem-title { font-size: 20px; font-weight: 600; }
+.jzt-mem-dialog-title { font-size: 15px; font-weight: 600; }
+/* Every card: a title row (the title, and small text or controls on the right), then the body. */
+.jzt-mem-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 24px; }
+.jzt-mem-card-title { font-size: 14px; font-weight: 500; }
+.jzt-mem-hint, .jzt-mem-meta, .jzt-mem-empty { color: var(--muted); font-size: 13px; }
+.jzt-mem-card { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.jzt-mem-input { min-height: 34px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+.jzt-mem-input:focus { border-color: var(--accent); outline: none; }
+.jzt-mem-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.jzt-mem-toolbar select { min-width: 0; max-width: 100%; }
+.jzt-mem-search { flex: 1 1 220px; }
+.jzt-mem-hidden { display: none; }
+.jzt-mem-primary, .jzt-mem-secondary, .jzt-mem-danger-button, .jzt-mem-text-button, .jzt-mem-link, .jzt-mem-switch { cursor: pointer; font: inherit; }
+.jzt-mem-primary, .jzt-mem-secondary, .jzt-mem-danger-button { min-height: 34px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; }
+.jzt-mem-primary { background: var(--accent); color: var(--surface); }
+.jzt-mem-primary:hover { background: var(--accent-hover); }
+.jzt-mem-secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
+.jzt-mem-danger-button { background: var(--danger); color: var(--surface); }
+.jzt-mem-text-button, .jzt-mem-link { padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--accent); }
+.jzt-mem-text-button:hover, .jzt-mem-link:hover { background: var(--soft); }
+.jzt-mem-danger { color: var(--danger); margin-right: auto; }
+.jzt-mem-primary:disabled, .jzt-mem-danger-button:disabled, .jzt-mem-text-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.jzt-mem-switch { position: relative; width: 40px; height: 22px; flex: none; padding: 0; border: 0; border-radius: 11px; background: var(--text-disabled); }
+.jzt-mem-switch.jzt-mem-on { background: var(--accent); }
+.jzt-mem-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); transition: left 0.15s; }
+.jzt-mem-on .jzt-mem-knob { left: 21px; }
+.jzt-mem-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.jzt-mem-item { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.jzt-mem-item.jzt-mem-off .jzt-mem-content { color: var(--muted); }
+.jzt-mem-item-body { display: grid; gap: 6px; min-width: 0; }
+.jzt-mem-content { font-weight: 500; overflow-wrap: anywhere; white-space: pre-wrap; }
+.jzt-mem-badges, .jzt-mem-meta, .jzt-mem-item-actions { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.jzt-mem-item-actions { flex: none; gap: 4px; }
+.jzt-mem-badge { padding: 1px 8px; border-radius: 10px; background: var(--soft); color: var(--accent); font-size: 12px; }
+.jzt-mem-badge-off { background: var(--page); color: var(--muted); }
+.jzt-mem-badge-core, .jzt-mem-badge-warn { background: var(--warning-soft); color: var(--warning-text); }
+.jzt-mem-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--jzt-mem-overlay, rgb(0 0 0 / 0.32)); }
+.jzt-mem-dialog { display: grid; gap: 12px; width: min(560px, calc(100vw - 48px)); max-height: calc(100vh - 48px); overflow: auto; padding: 20px; border-radius: 12px; background: var(--surface); color: var(--text); }
+.jzt-mem-dialog-small { width: min(420px, calc(100vw - 48px)); }
+.jzt-mem-field { display: grid; align-content: start; gap: 6px; font-size: 13px; color: var(--muted); }
+.jzt-mem-field textarea { resize: vertical; }
+.jzt-mem-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.jzt-mem-conflict { padding: 8px 12px; border-radius: 8px; background: var(--danger-soft); color: var(--danger); }
+.jzt-mem-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.jzt-mem-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.jzt-mem-unavailable { display: grid; gap: 6px; padding: 16px; border-radius: 12px; background: var(--warning-soft); color: var(--warning-text); }
+.jzt-mem-cap-warning { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--warning-soft); color: var(--warning-text); }
+.jzt-mem-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+.jzt-mem-views { display: grid; gap: 12px; }
+.jzt-mem-count { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--soft); color: var(--accent); font-size: 12px; font-weight: 500; line-height: 18px; text-align: center; }
+/* 记忆列表's view switch: 记忆 N / 待确认 N / 已归档 N. */
+.jzt-mem-segments { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+.jzt-mem-segment { display: inline-flex; align-items: center; padding: 3px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.jzt-mem-segment:hover { color: var(--text); }
+.jzt-mem-segment.jzt-mem-segment-on { background: var(--surface); color: var(--text); font-weight: 500; }
+.jzt-mem-segment .jzt-mem-count { min-width: 0; margin-left: 4px; padding: 0; background: transparent; color: var(--muted); }
+.jzt-mem-segment .jzt-mem-count.jzt-mem-count-warn { min-width: 18px; padding: 0 5px; background: var(--warning-soft); color: var(--warning-text); }
+.jzt-mem-spacer { flex: 1 1 auto; }
+.jzt-mem-mark { padding: 0 1px; border-radius: 3px; background: var(--warning-soft); color: inherit; }
+.jzt-mem-danger-text { color: var(--danger); }
+.jzt-mem-card > textarea { resize: vertical; }
+.jzt-mem-core-hint { color: var(--accent); }
+.jzt-mem-header .jzt-mem-secondary { flex: none; }
+.jzt-mem-injection-preview { grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.jzt-mem-injection-preview select { flex: 1; }
+.jzt-mem-injection-preview summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.jzt-mem-preview-group, .jzt-mem-preview-scope { display: grid; gap: 6px; }
+.jzt-mem-preview-group { border-top: 1px solid var(--line); padding-top: 12px; }
+.jzt-mem-preview-group h4 { margin: 0; font-weight: 500; }
+.jzt-mem-preview-scope li { display: flex; justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
+.jzt-mem-preview-scope .jzt-mem-meta { flex: none; }
+.jzt-mem-preview-text { margin: 8px 0 0; padding: 8px 10px; max-height: 360px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 12px; background: var(--page); border-radius: 8px; }
+.jzt-mem-preview-group .jzt-mem-list li { padding: 8px 12px; border-radius: 8px; background: var(--page); }
+.jzt-mem-field-wide { grid-column: span 2; }
+.jzt-mem-field-hint { color: var(--muted); font-size: 12px; }
+.jzt-mem-fold-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.jzt-mem-fold { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.jzt-mem-fold:hover { color: var(--accent); }
+.jzt-mem-chevron { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.jzt-mem-fold[aria-expanded='true'] .jzt-mem-chevron { transform: rotate(45deg); }
+.jzt-mem-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.jzt-mem-tab { padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.jzt-mem-tab:hover { color: var(--text); }
+.jzt-mem-tab.jzt-mem-tab-on { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.jzt-mem-preview { display: grid; gap: 8px; }
+.jzt-mem-preview-item { display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.jzt-mem-pair, .jzt-mem-run { display: grid; gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.jzt-mem-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.jzt-mem-side { display: grid; align-content: start; justify-items: start; gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--page); }
+.jzt-mem-side-title { color: var(--muted); font-size: 12px; font-weight: 600; }
+.jzt-mem-archived { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.jzt-mem-usage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--muted); font-size: 12px; }
+.jzt-mem-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.jzt-mem-stat { display: grid; align-content: start; gap: 6px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+.jzt-mem-stat-label { color: var(--muted); font-size: 13px; }
+.jzt-mem-stat-value { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.jzt-mem-stat-warn { border-color: var(--warning-text); background: var(--warning-soft); }
+.jzt-mem-stat-warn .jzt-mem-stat-value { color: var(--warning-text); }
+.jzt-mem-subcard { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.jzt-mem-meter { width: 100%; height: 4px; overflow: hidden; border-radius: 2px; background: var(--line); }
+.jzt-mem-meter-fill { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.2s; }
+.jzt-mem-meter-warn .jzt-mem-meter-fill { background: var(--warning-text); }

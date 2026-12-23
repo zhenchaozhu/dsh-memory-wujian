@@ -1,0 +1,6 @@
+node_modules/
+ui/dist/
+.scratch/
+*.tgz
+.env
+.env.*
