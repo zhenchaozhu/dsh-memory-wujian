@@ -10,7 +10,7 @@
       "inject": ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-ui-workspace"]
     }
   },
-  "version": "0.10.1",
+  "version": "0.1.0",
   "type": "module",
   "files": [
     "cordis.patch.yml",
