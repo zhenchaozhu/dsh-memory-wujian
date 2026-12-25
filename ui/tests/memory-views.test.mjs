@@ -118,7 +118,7 @@ test('自动整理关闭时，已归档视图说明下次整理时才删除，�
 test('记忆整理显示上次整理的时间和结果；整理记录逐条显示时间、触发方式、状态、检查条数、各类归档条数、重排领域与主题的调整、用量和错误', async t => {
   const { root } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const panel = section(root, '记忆整理')
   has(textOf(panel), '上次整理：2026-12-02 18:00 · 已完成', '精确重复 1 · 已过期 1 · 相似合并 2 · 模型压缩 6 · 长期未用 4 · 超出上限 5 · 到期删除 3')
   has(textOf(panel), '30 天没读过或启用中超过 256 条时，最少使用的会被归档（核心偏好除外）')
@@ -135,7 +135,7 @@ test('记忆整理显示上次整理的时间和结果；整理记录逐条显�
 test('立即整理：开始后按钮显示进行中，结束后显示插件记录的结果并刷新用量；正在运行时（409）也显示进行中', async t => {
   const { root, store, events } = open(t, { store: createStore([], { settings: SETTINGS }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const panel = () => section(root, '记忆整理')
   has(textOf(panel()), '还没有整理过')
   await click(panel(), '立即整理')
@@ -163,7 +163,7 @@ test('辅助模型不可用时，记忆整理写明只做精确去重和过期�
   const status = settings => ({ consolidation: settings.provider && settings.model ? { canUseModel: true } : { canUseModel: false, reason: '没有可用的模型路由' } })
   const { root } = open(t, { store: createStore([], { settings: SETTINGS, status }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const panel = () => section(root, '记忆整理')
   has(textOf(panel()), '辅助模型不可用', '只做精确去重和过期归档', '相似合并与归入领域需要在下方“模型”里选择辅助模型')
   assert.equal(button(panel(), '立即整理').props.disabled, false)
@@ -177,11 +177,11 @@ test('辅助模型不可用时，记忆整理写明只做精确去重和过期�
 test('今天的辅助请求已达每日上限时，记忆整理写明只做精确去重和过期归档；能调用模型时不显示说明', async t => {
   const over = open(t, { store: createStore([], { settings: SETTINGS, status: { consolidation: { canUseModel: false, reason: '已达每日上限' } } }) })
   await settle()
-  await showTab(over.root, '设置')
+  await showTab(over.root, '配置')
   has(textOf(section(over.root, '记忆整理')), '已达每日上限', '只做精确去重和过期归档', '相似合并与归入领域', '在下方“高级”里调高每日用量上限')
   const ready = open(t, { store: createStore([], { settings: SETTINGS }) })
   await settle()
-  await showTab(ready.root, '设置')
+  await showTab(ready.root, '配置')
   for (const text of ['辅助模型不可用', '只做精确去重']) assert.ok(!textOf(section(ready.root, '记忆整理')).includes(text), text)
 })
 const PREVIEW = { checked: 6, counts: { exact: 1, expired: 1, unused: 1, overflow: 0 }, modelSteps: PREVIEW_MODEL_STEPS, items: [
@@ -193,7 +193,7 @@ const PREVIEW = { checked: 6, counts: { exact: 1, expired: 1, unused: 1, overflo
 test('预览下一次：列出将被归档的条目、原因与合并去向，需调用模型的步骤标注出来；只读取，不开始整理', async t => {
   const { root, store } = open(t, { store: createStore([], { settings: SETTINGS, preview: PREVIEW }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const panel = () => section(root, '记忆整理')
   await click(panel(), '预览下一次')
   assert.ok(store.calls.some(call => call[0] === 'previewConsolidation'))
@@ -213,7 +213,7 @@ test('预览下一次：列出将被归档的条目、原因与合并去向，�
 test('预览下一次：没有要归档的条目时写明；整理正在进行（409）时提示稍后再预览；开始整理后收起旧的预览', async t => {
   const { root, store, events } = open(t, { store: createStore([], { settings: SETTINGS }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const panel = () => section(root, '记忆整理')
   await click(panel(), '预览下一次')
   has(textOf(byClass(panel(), 'jzt-mem-preview')[0]), '精确去重和过期归档没有要归档的条目', '需调用模型，执行时确定')

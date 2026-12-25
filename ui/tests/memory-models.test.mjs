@@ -1,4 +1,4 @@
-// Page tests for choosing the auxiliary requests' model (U5): opening the 设置 tab asks the plugin for the
+// Page tests for choosing the auxiliary requests' model (U5): opening the 配置 tab asks the plugin for the
 // models it can offer (GET settings?models=1) and shows them grouped by provider; without a list the
 // page falls back to the two text fields.
 process.env.TZ = 'Asia/Shanghai'
@@ -27,11 +27,11 @@ async function choose(root, text) {
 const saved = store => store.calls.filter(call => call[0] === 'saveSettings').at(-1)?.[1]
 const modelReads = store => store.calls.filter(call => call[0] === 'settings' && call[1]?.models).length
 
-test('打开设置标签时才读取可用模型；下拉框第一项是“跟随会话模型”，其余按提供方分组', async t => {
+test('打开配置标签时才读取可用模型；下拉框第一项是“跟随会话模型”，其余按提供方分组', async t => {
   const { root, store } = open(t, { store: withModels() })
   await settle()
   assert.equal(modelReads(store), 0, '在记忆标签时不读取')
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   assert.equal(modelReads(store), 1)
   has(textOf(card(root)), LABEL, '留空则跟随当前会话的模型')
   assert.equal(picker(root).tag, 'select')
@@ -45,7 +45,7 @@ test('打开设置标签时才读取可用模型；下拉框第一项是“跟�
 test('选择模型后保存提交对应的 provider 和 model；改回“跟随会话模型”提交两个 null', async t => {
   const { root, store } = open(t, { store: withModels() })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   await choose(root, 'Alpha 二号')
   await click(card(root), '保存配置')
   assert.deepEqual(saved(store), { provider: 'alpha', model: 'a2' })
@@ -62,7 +62,7 @@ test('选择模型后保存提交对应的 provider 和 model；改回“跟随�
 test('已保存的模型不在列表里时，下拉框保留并显示为“提供方 / 模型（当前不可用）”，保存其他项不会改掉它', async t => {
   const { root, store } = open(t, { store: withModels({ provider: 'gone', model: 'old-1' }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   assert.equal(chosen(root), 'gone / old-1（当前不可用）')
   await expandConfig(root)
   await input(section(root, '高级'), '每日用量上限', '9000')
@@ -75,7 +75,7 @@ test('已保存的模型不在列表里时，下拉框保留并显示为“提�
 test('列表里有已保存的模型时直接选中它，不另加“当前不可用”的项', async t => {
   const { root } = open(t, { store: withModels({ provider: 'beta', model: 'b1' }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   assert.equal(chosen(root), 'Beta 小模型')
   assert.ok(!options(picker(root)).some(option => optionText(option).includes('当前不可用')))
 })
@@ -86,7 +86,7 @@ test('拿不到模型列表（读取失败或列表为空）时退回两个文�
     setup(store)
     const { root, events } = open(t, { store })
     await settle()
-    await showTab(root, '设置')
+    await showTab(root, '配置')
     assert.equal(picker(root), undefined)
     assert.deepEqual(['辅助模型提供方', '辅助模型名称'].map(label => byLabel(card(root), label).props.value), ['alpha', 'a1'])
     await input(card(root), '辅助模型名称', 'a9')

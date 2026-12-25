@@ -1,5 +1,5 @@
 <script setup>
-// The 设置 tab, top to bottom: 基本 (the switch and the mode), 记忆整理, 模型, 用量 and 高级.
+// The 配置 tab, top to bottom: 基本 (the switch and the mode), 记忆整理, 模型, 用量 and 高级.
 // Every saved change comes back from the plugin as the page's settings (`saved`).
 import ConsolidationPanel from './ConsolidationPanel.vue'
 import ModelSettings from './ModelSettings.vue'

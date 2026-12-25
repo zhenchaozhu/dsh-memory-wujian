@@ -16,6 +16,10 @@ export const UI_API_VERSION = 1
 export const endpointFile = home => join(home, 'memory', 'plugin-endpoint.json')
 const problem = (message, status = 400) => Object.assign(new Error(message), { status })
 const optionalText = path => { try { return readFileSync(path, 'utf8') } catch { return undefined } }
+const sendJson = (response, status, data) => {
+  response.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+  response.end(JSON.stringify(data))
+}
 
 async function body(request, limit = 131072) {
   const chunks = []; let bytes = 0
@@ -70,42 +74,42 @@ async function sessionPolicy(ctx, home, id, request) {
 }
 
 /**
+ * The plugin's HTTP surface: status, the settings page's memory API, and the per-session policy.
+ * Used by the loopback carrier (behind its secret) and the DeepSeek Harness Web routes (behind
+ * WebServer authentication plus the owner check in mountMemoryWeb).
+ *
  * @param {{ now?: () => Date, idleMs?: number, consolidation?: object, consolidationWindow?: object, consolidationTime?: string,
  * }} options
  *   passed on to memoryRequest (api/memory-routes.mjs): the plugin's clock (auxiliary/clock.mjs), configured idle time,
  *   consolidation window and daily time, and the running consolidation
  */
-export async function serve(ctx, home, options) {
-  const secret = randomBytes(32).toString('hex')
-  const server = createServer(async (request, response) => {
-    const send = (status, data) => { response.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); response.end(JSON.stringify(data)) }
+export function memoryRequestHandler(ctx, home, options) {
+  return async (request, response) => {
     try {
-      const supplied = Buffer.from(String(request.headers['x-memory-plugin-secret'] ?? ''))
-      if (supplied.length !== secret.length || !timingSafeEqual(supplied, Buffer.from(secret))) return send(401, { error: '未授权' })
       const url = new URL(request.url, 'http://127.0.0.1'), parts = url.pathname.split('/').filter(Boolean)
       if (parts.length === 3 && parts[0] === 'product' && parts[1] === 'memory-plugin' && parts[2] === 'status') {
         if (request.method !== 'GET') throw problem('仅支持 GET。', 405)
         // Today's auxiliary usage against the daily limit, and whether consolidation can ask the model
         // (canUseModel, with the reason when it cannot); both null while the store is unavailable.
         const migration = migrationStatus(home), clock = () => options.now?.() ?? new Date(), now = clock()
-        if (migration.state !== 'done') return send(200, { uiApiVersion: UI_API_VERSION, loaded: true, migration, usage: null, consolidation: null })
+        if (migration.state !== 'done') return sendJson(response, 200, { uiApiVersion: UI_API_VERSION, loaded: true, migration, usage: null, consolidation: null })
         const usage = { today: getTodayUsage(home, now), dailyLimit: readAuxConfig(home).dailyLimit }
         const { canUseModel, reason } = modelAccess(home, { llm: ctx.llm, now: clock })
-        return send(200, { uiApiVersion: UI_API_VERSION, loaded: true, migration, usage, consolidation: { canUseModel, ...(reason ? { reason } : {}) } })
+        return sendJson(response, 200, { uiApiVersion: UI_API_VERSION, loaded: true, migration, usage, consolidation: { canUseModel, ...(reason ? { reason } : {}) } })
       }
       if (parts.length === 4 && parts[0] === 'product' && parts[1] === 'memory' && parts[2] === 'ui') {
         if (request.method !== 'GET') throw problem('仅支持 GET。', 405)
         const asset = uiAsset(parts[3])
-        if (asset.status !== 200) return send(asset.status, { error: asset.error })
+        if (asset.status !== 200) return sendJson(response, asset.status, { error: asset.error })
         response.writeHead(200, { 'content-type': asset.type, 'cache-control': 'no-store' })
         return response.end(asset.body)
       }
       if (parts[0] === 'product' && parts[1] === 'memory') {
         const { status = 200, data } = await memoryRequest(home, parts.slice(2), request, url, body, { ...options, llm: ctx.llm, logger: ctx.logger })
-        return send(status, data)
+        return sendJson(response, status, data)
       }
       if (parts.length === 4 && parts[0] === 'product' && parts[1] === 'sessions' && parts[3] === 'memory-policy') {
-        return send(200, await sessionPolicy(ctx, home, parts[2], request))
+        return sendJson(response, 200, await sessionPolicy(ctx, home, parts[2], request))
       }
       throw problem('接口不存在。', 404)
     } catch (error) {
@@ -114,8 +118,43 @@ export async function serve(ctx, home, options) {
       // Only deliberate problems carry their own wording; an unexpected error may name account paths.
       const message = error.status ? error.message : '记忆插件内部错误，详情见 Host 日志。'
       // A conflict carries the item's current version for the retry.
-      send(status, { error: message, ...(Number.isInteger(error.version) ? { version: error.version } : {}) })
+      sendJson(response, status, { error: message, ...(Number.isInteger(error.version) ? { version: error.version } : {}) })
     }
+  }
+}
+
+/**
+ * Mount the memory API on the official DeepSeek Harness Web server when that service is composed.
+ * WebServer admission requires an authenticated Peer; the routes additionally accept only the owner,
+ * so another peer such as a shared viewer cannot read or change the owner's memories.
+ */
+export function mountMemoryWeb(ctx, home, options) {
+  ctx.inject(['webServer'], scope => {
+    const handle = memoryRequestHandler(ctx, home, options)
+    const handler = (request, response, peer) => {
+      if (peer?.principal?.kind !== 'owner') {
+        sendJson(response, 403, { error: '仅账号所有者可以访问长期记忆。' })
+        return
+      }
+      return handle(request, response)
+    }
+    scope.effect(() => {
+      const disposers = [
+        scope.webServer.register({ kind: 'exact', path: '/product/memory-plugin/status', auth: 'required', handler }),
+        scope.webServer.register({ kind: 'prefix', path: '/product/memory', auth: 'required', handler }),
+      ]
+      return () => { for (const dispose of disposers) dispose() }
+    }, 'dsh-memory-wujian: web routes')
+  })
+}
+
+export async function serve(ctx, home, options) {
+  const secret = randomBytes(32).toString('hex')
+  const handle = memoryRequestHandler(ctx, home, options)
+  const server = createServer(async (request, response) => {
+    const supplied = Buffer.from(String(request.headers['x-memory-plugin-secret'] ?? ''))
+    if (supplied.length !== secret.length || !timingSafeEqual(supplied, Buffer.from(secret))) return sendJson(response, 401, { error: '未授权' })
+    return handle(request, response)
   })
   await new Promise((done, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', done) })
   const close = () => new Promise(done => { server.close(done); server.closeAllConnections() })

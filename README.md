@@ -20,13 +20,13 @@
 
 1. 克隆 `https://github.com/zhenchaozhu/dsh-memory-wujian.git` 到固定目录。在该目录用 Node 24 或更高版本运行 `npm install` 和 `npm run build`。
 2. 打开 Desktop 的 **插件 → 添加插件**，选择含有 `package.json` 和 `cordis.patch.yml` 的本地目录。保留此目录。不要在同一 Profile 重复安装旧版记忆插件。
-3. 确认插件已启用，按提示重启。新建会话，请助手用 `memory` 工具保存一条测试偏好，再开一个会话查询并忘记它。
+3. 确认插件已启用，按提示重启。打开 **设置 → 长期记忆** 即可查看和管理记忆。新建会话，请助手用 `memory` 工具保存一条测试偏好，再开一个会话查询并忘记它。
 
-此包提供 Host 插件。Vue 设置页需要客户端挂载自定义元素并转发请求，安装 Host 插件不会自动在官方 Desktop 增加设置页或会话开关。已有客户端仍可显式传入 `config.home`。
+此包同时提供 Host 插件和 DeepSeek Harness Client 插件，设置页由 Client 插件注册到官方 Desktop 的「设置」中。其他产品载体仍可显式传入 `config.home`，或读取旧的回环接口与自定义元素。
 
 ## 数据与隐私
 
-默认保存在当前 Profile 的 `DSH_PROFILE_DIR/dsh-memory-wujian/memory/`，同一 Profile 内共享账号级记忆，项目记忆按工作区区分。不同用户请使用独立 Profile。记忆文件以明文存储，不要保存密钥。启用记忆时，核心偏好、记忆索引及按需读取的正文可能发送给对话模型；自动提取和整理会向配置的模型发送对话片段或记忆内容，可能产生费用。卸载插件前如需清除本地数据，请先停用插件、退出 Host，并确认备份及目录范围。
+默认保存在当前 Profile 目录下的 `dsh-memory-wujian/memory/`（DSH Host 的 `profileContext.dir`），同一 Profile 内共享账号级记忆，项目记忆按工作区区分。不同用户请使用独立 Profile。记忆文件以明文存储，不要保存密钥。启用记忆时，核心偏好、记忆索引及按需读取的正文可能发送给对话模型；自动提取和整理会向配置的模型发送对话片段或记忆内容，可能产生费用。卸载插件前如需清除本地数据，请先停用插件、退出 Host，并确认备份及目录范围。
 
 ## 实现原理
 

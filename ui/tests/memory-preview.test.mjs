@@ -8,7 +8,7 @@ const NOTE = '预览不会影响记忆的使用统计'
 const ITEMS = [item({ id: 'c1', content: '称呼我小周 C1', type: 'user' }), item({ id: 'r1', content: '日报只列变化 R1', type: 'reference' }),
   item({ id: 'w1', content: '日报发项目群 W1', type: 'project', workspace: '/wa' }), item({ id: 'w2', content: '日报写英文 W2', type: 'project', workspace: '/wb' })]
 const entry = root => button(byClass(root, 'jzt-mem-header')[0], '预览记忆')
-const preview = root => section(root, '新对话中，AI 能看到什么？')
+const preview = root => section(root, '新对话中，助手能看到什么？')
 const group = (root, title) => byClass(root, 'jzt-mem-preview-group').find(node => textOf(findAll(node, child => child.tag === 'h4')[0] ?? { tag: '#comment' }).startsWith(title))
 const rows = node => findAll(node, child => child.tag === 'li').map(child => textOf(child).trim())
 const shown = root => textOf(byClass(root, 'jzt-mem-preview-text')[0] ?? { tag: '#comment' })

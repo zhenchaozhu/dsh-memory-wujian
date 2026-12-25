@@ -1,5 +1,5 @@
 <script setup>
-// The long-term memory settings page in two tabs: 记忆 (the items, MemoryTab.vue), shown first, and 设置
+// The long-term memory settings page in two tabs: 记忆 (the items, MemoryTab.vue), shown first, and 配置
 // (the switch and mode, consolidation, models, usage and the rest of the local configuration,
 // SettingsTab.vue). A tab left keeps its state (KeepAlive), so unsaved input survives switching.
 // The page shows only what the plugin confirmed; every write is tracked in `writes` until the plugin
@@ -19,7 +19,7 @@ const props = defineProps({
   pollMs: { type: Number, default: 2000 },
 })
 const emit = defineEmits(['notify', 'open-source'])
-const TABS = { memory: '记忆', settings: '设置' }
+const TABS = { memory: '记忆', settings: '配置' }
 
 const phase = ref('loading'), reason = ref(''), settings = ref({ enabled: true, mode: 'auto' }), page = ref('memory')
 let removed = false
@@ -57,7 +57,7 @@ start()
     <p v-else-if="phase === 'loading'" class="jzt-mem-hint">正在读取长期记忆…</p>
     <template v-else>
       <div class="jzt-mem-header">
-        <div><h2 class="jzt-mem-title">长期记忆</h2><p class="jzt-mem-hint">查看和管理小智跨会话记住的内容。</p></div>
+        <div><h2 class="jzt-mem-title">长期记忆</h2><p class="jzt-mem-hint">查看和管理助手跨会话记住的内容。</p></div>
         <button type="button" class="jzt-mem-secondary" :aria-expanded="String(previewing)" @click="previewing = !previewing">预览记忆</button>
       </div>
       <MemoryPreview v-if="previewing" :api="api" :key="`${settings.enabled}-${revision}`" @failed="failed"/>

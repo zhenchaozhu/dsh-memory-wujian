@@ -41,7 +41,7 @@ export function section(root, title) {
   assert.ok(found, `找不到区块：${title}`)
   return found
 }
-/** The page's own tabs (记忆 / 设置). */
+/** The page's own tabs (记忆 / 配置). */
 const pageTabs = root => findAll(root, node => node.props.role === 'tablist' && node.props['aria-label'] === '长期记忆页面')[0]
 export const pageTab = (root, label) => {
   const list = pageTabs(root)
@@ -55,12 +55,12 @@ export async function showTab(root, label) {
 /** The fold button (aria-expanded) of a block. */
 export const fold = card => findAll(card, node => node.tag === 'button' && 'aria-expanded' in node.props)[0]
 async function expand(root, title) {
-  if (pageTab(root, '设置')?.props['aria-selected'] !== 'true') await showTab(root, '设置')
+  if (pageTab(root, '配置')?.props['aria-selected'] !== 'true') await showTab(root, '配置')
   const button = fold(section(root, title))
   if (button.props['aria-expanded'] === 'false') await press(button)
   assert.equal(fold(section(root, title)).props['aria-expanded'], 'true')
 }
-/** Open the 设置 tab and its 高级 fold (closed by default): the daily limit, idle time and consolidation window. */
+/** Open the 配置 tab and its 高级 fold (closed by default): the daily limit, idle time and consolidation window. */
 export const expandConfig = root => expand(root, '高级')
 /** A memory view's name, without the count beside it. */
 export const tabLabel = node => textOf(byClass(node, 'jzt-mem-tab-label')[0]).trim()

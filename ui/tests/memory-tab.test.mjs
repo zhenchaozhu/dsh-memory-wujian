@@ -160,11 +160,11 @@ test('从列表忘记时条目已在别处修改：提示冲突并刷新为最�
   assert.equal(store.items.length, 1)
 })
 
-test('设置标签里整理结束后，回到记忆标签时已归档的条数是新的', async t => {
+test('配置标签里整理结束后，回到记忆标签时已归档的条数是新的', async t => {
   const { root, store } = open(t, { store: createStore([item({ id: 'k1', content: '日报只列变化 K1' })], { settings: SETTINGS }) })
   await settle()
   assert.deepEqual(counts(root)[2], ['已归档', '0'])
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   await click(section(root, '记忆整理'), '立即整理')
   store.archived.push({ id: 'k2', reason: 'exact', targetId: 'k1', batchId: 'b', archivedAt: '2026-12-02T01:30:00.000Z', item: item({ id: 'k2', content: '日报只列变化。K2' }) })
   store.finish({ archived: { exact: 1, expired: 0, similarity: 0, llm: 0 } })

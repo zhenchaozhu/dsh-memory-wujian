@@ -152,7 +152,7 @@ async function importFile(event) {
   } catch (error) { if (error?.status === 503) failed(error); else notify('导入失败：' + (error?.message || error)) }
 }
 async function exportFile() {
-  try { (props.saveFile ?? download)('小智的长期记忆.json', JSON.stringify(await props.api.exportFile(), null, 2)) } catch (error) { failed(error) }
+  try { (props.saveFile ?? download)('助手的长期记忆.json', JSON.stringify(await props.api.exportFile(), null, 2)) } catch (error) { failed(error) }
 }
 const value = event => event.target.value
 </script>
@@ -178,7 +178,7 @@ const value = event => event.target.value
     <MemoryItem v-for="entry in items" :key="entry.id" :item="entry" :core="coreIds.includes(entry.id)" :busy="busy.has(entry.id)" :terms="terms"
       @edit="editing = { item: entry, key: entry.id + ':' + Date.now() }" @toggle="toggle" @forget="entry => { forgetting = entry }" @open-source="id => emit('open-source', id)"/>
   </ul>
-  <p v-else class="jzt-mem-empty">{{ filtered() ? '没有符合条件的记忆' : '还没有长期记忆，可以在下方添加，或在对话中告诉小智“记住……”' }}</p>
+  <p v-else class="jzt-mem-empty">{{ filtered() ? '没有符合条件的记忆' : '还没有长期记忆，可以在下方添加，或在对话中告诉助手“记住……”' }}</p>
   <MemoryEditor v-if="editing" :key="editing.key" :item="editing.item" :latest="editing.latest" :conflict="editing.conflict" :busy="!!editing.busy"
     @save="save" @cancel="editing = null" @forget="forget"/>
   <div v-if="forgetting" class="jzt-mem-overlay" @keydown="closeConfirm">

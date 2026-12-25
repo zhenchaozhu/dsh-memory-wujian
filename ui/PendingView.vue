@@ -46,7 +46,7 @@ const meta = item => [scopeLabel(item), durabilityLabel(item)].join(' · ')
   <p v-else-if="!entries" class="jzt-mem-hint">正在读取待确认的记忆…</p>
   <ul v-else-if="entries.length" class="jzt-mem-list">
     <li v-for="entry in entries" :key="entry.pending.id" class="jzt-mem-pair">
-      <p v-if="entry.original" class="jzt-mem-hint">自动记住的新内容与你确认过的一条记忆不一致。选择之前，两者都不会改动，新内容也不会被小智使用。</p>
+      <p v-if="entry.original" class="jzt-mem-hint">自动记住的新内容与你确认过的一条记忆不一致。选择之前，两者都不会改动，新内容也不会被助手使用。</p>
       <div class="jzt-mem-columns">
         <div class="jzt-mem-side">
           <span class="jzt-mem-side-title">原记忆</span>

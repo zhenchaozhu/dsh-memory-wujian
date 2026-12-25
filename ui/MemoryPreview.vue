@@ -34,7 +34,7 @@ watch(workspace, run, { immediate: true })
 </script>
 <template>
   <section class="jzt-mem-card jzt-mem-injection-preview">
-    <h3 class="jzt-mem-card-title">新对话中，AI 能看到什么？</h3>
+    <h3 class="jzt-mem-card-title">新对话中，助手能看到什么？</h3>
     <label class="jzt-mem-toolbar">工作区
       <select class="jzt-mem-input" aria-label="预览的工作区" :value="workspace" @change="workspace = $event.target.value">
         <option value="">仅账号记忆</option><option v-for="path in workspaces" :key="path" :value="path">{{ path }}</option>
@@ -47,13 +47,13 @@ watch(workspace, run, { immediate: true })
     <template v-else-if="result">
       <div class="jzt-mem-preview-group">
         <h4 class="jzt-mem-card-head">直接带入的记忆<span class="jzt-mem-badge">{{ result.core.length }} 条</span></h4>
-        <p class="jzt-mem-hint">新对话开始时，AI 会直接看到这些内容。</p>
+        <p class="jzt-mem-hint">新对话开始时，助手会直接看到这些内容。</p>
         <ul v-if="result.core.length" class="jzt-mem-list"><li v-for="entry in result.core" :key="entry.id" class="jzt-mem-content">{{ entry.content }}</li></ul>
         <p v-else class="jzt-mem-empty">暂无直接带入的记忆</p>
       </div>
       <div class="jzt-mem-preview-group">
         <h4 class="jzt-mem-card-head">可按需查阅的记忆<span class="jzt-mem-badge">{{ total }} 条</span></h4>
-        <p class="jzt-mem-hint">AI 会根据对话内容查阅相关记忆。条数不含已直接带入的记忆。</p>
+        <p class="jzt-mem-hint">助手会根据对话内容查阅相关记忆。条数不含已直接带入的记忆。</p>
         <div v-for="scope in scopes" :key="scope.label" class="jzt-mem-preview-scope">
           <strong class="jzt-mem-side-title">{{ scope.label }}</strong>
           <ul class="jzt-mem-list">

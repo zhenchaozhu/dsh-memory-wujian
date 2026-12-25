@@ -43,7 +43,7 @@ test('本机配置显示已保存的值；每张卡片的保存只提交本卡�
 test('记忆整理卡片：自动整理开关与每日时间显示已保存的值，保存只提交改动的项并计入写入状态，之后显示插件返回的值；拒绝时显示插件的原因', async t => {
   const { root, store, writes, events } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = () => section(root, '记忆整理')
   assert.equal(byLabel(card(), '自动整理').props['aria-checked'], 'true')
   assert.equal(byLabel(card(), '每日时间').props.value, '03:00')
@@ -80,7 +80,7 @@ test('插件还没有自动整理开关与每日时间时，记忆整理卡片�
   const { autoConsolidation, consolidationTime, ...older } = SETTINGS
   const { root } = open(t, { store: createStore([], { settings: older }) })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = section(root, '记忆整理')
   for (const label of ['自动整理', '每日时间']) assert.equal(byLabel(card, label), undefined, label)
   assert.ok(button(card, '立即整理'))
@@ -89,7 +89,7 @@ test('插件还没有自动整理开关与每日时间时，记忆整理卡片�
 test('只填 provider 或只填 model 时，保存被插件拒绝，显示插件返回的错误，已保存的值不变', async t => {
   const { root, store } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const form = () => section(root, '模型')
   await input(form(), '辅助模型提供方', 'aux-p')
   await click(form(), '保存配置')

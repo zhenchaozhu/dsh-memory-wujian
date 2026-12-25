@@ -1,7 +1,7 @@
 import { isAbsolute, join } from 'node:path'
 import { apply as preferences } from './vendor/dsh-memory-jzt.mjs'
 import { apply as memoryTool } from './tool/memory-tool.mjs'
-import { serve } from './api/server.mjs'
+import { mountMemoryWeb, serve } from './api/server.mjs'
 import { closeStore, openStore } from './store/db.mjs'
 import { apply as extraction } from './extraction/index.mjs'
 import { apply as consolidation, scheduleFallback } from './consolidation/index.mjs'
@@ -14,7 +14,11 @@ export { forgetSession } from './store/forget.mjs'
 export const inject = ['systemPrompt', 'sessions', 'sessionPersistence', 'tools', 'llm']
 
 export function apply(ctx, options = {}) {
-  const profile = process.env.DSH_PROFILE_DIR
+  // DeepSeek Harness exposes the launched profile as `profileContext`; the environment
+  // variable is only part of the shell-tool environment, and carriers without a profile
+  // may still set it. Keep both so every carrier picks the profile it actually runs in.
+  const fromContext = ctx.get?.('profileContext')?.dir
+  const profile = typeof fromContext === 'string' && isAbsolute(fromContext) ? fromContext : process.env.DSH_PROFILE_DIR
   const home = options.home ?? (profile && isAbsolute(profile) && join(profile, 'dsh-memory-wujian'))
   if (typeof home !== 'string' || !home.trim()) throw new Error('Set config.home or launch DSH with a profile.')
   const config = { ...options, home }
@@ -30,7 +34,11 @@ export function apply(ctx, options = {}) {
   // Disposers run last-first: extraction and consolidation finish before the store closes.
   ctx.effect(() => stopExtraction)
   ctx.effect(() => stopConsolidation)
-  ctx.effect(() => serve(ctx, config.home, { now: clockOf(config), idleMs: config.extraction?.idleMs, consolidation: controller,
+  const requestOptions = { now: clockOf(config), idleMs: config.extraction?.idleMs, consolidation: controller,
     consolidationWindow: config.consolidation?.window, consolidationTime: scheduleFallback(config.consolidation),
-    archiveRetentionDays: config.consolidation?.archiveRetentionDays }))
+    archiveRetentionDays: config.consolidation?.archiveRetentionDays }
+  ctx.effect(() => serve(ctx, config.home, requestOptions))
+  // In DeepSeek Harness the settings page is served by the Host's own Web server; other carriers
+  // keep using the loopback endpoint above. The fake contexts in tests have no `inject`.
+  if (typeof ctx.inject === 'function') mountMemoryWeb(ctx, config.home, requestOptions)
 }

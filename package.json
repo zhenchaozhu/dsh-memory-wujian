@@ -3,7 +3,13 @@
   "description": "Long-term memory for DeepSeek Harness",
   "repository": "github:zhenchaozhu/dsh-memory-wujian",
   "engines": { "node": ">=24" },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-ui-workspace"]
+    }
+  },
   "version": "0.10.1",
   "type": "module",
   "files": [
@@ -18,15 +24,17 @@
     "auxiliary/",
     "extraction/",
     "consolidation/",
+    "client/",
     "ui/dist/"
   ],
   "exports": {
     ".": "./index.mjs",
+    "./client": "./client/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "scripts": {
-    "build": "vite build --config ui/vite.config.mjs",
+    "build": "vite build --config ui/vite.config.mjs && vite build --config ui/dsh-client.config.mjs",
     "prepack": "npm run build",
     "test": "node --test"
   },

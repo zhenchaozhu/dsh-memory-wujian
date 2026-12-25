@@ -1,4 +1,4 @@
-// Page tests for the settings page's layout: the 记忆 and 设置 tabs and the order of their cards.
+// Page tests for the settings page's layout: the 记忆 and 配置 tabs and the order of their cards.
 process.env.TZ = 'Asia/Shanghai'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -11,15 +11,15 @@ const isCard = node => String(node.props.class ?? '').split(/\s+/).includes('jzt
 const cards = root => findAll(root, isCard).map(node => textOf(findAll(node, child => child.tag === 'h3')[0]).trim())
 const summary = card => textOf(byClass(card, 'jzt-mem-summary')[0] ?? { tag: '#comment' }).trim()
 
-test('页面分“记忆”和“设置”两个标签，默认显示记忆；设置标签从上到下是基本、记忆整理、模型、用量、高级', async t => {
+test('页面分“记忆”和“配置”两个标签，默认显示记忆；配置标签从上到下是基本、记忆整理、模型、用量、高级', async t => {
   const { root } = open(t)
   await settle()
-  assert.deepEqual(findAll(byLabel(root, '长期记忆页面'), node => node.props.role === 'tab').map(node => textOf(node).trim()), ['记忆', '设置'])
+  assert.deepEqual(findAll(byLabel(root, '长期记忆页面'), node => node.props.role === 'tab').map(node => textOf(node).trim()), ['记忆', '配置'])
   assert.equal(pageTab(root, '记忆').props['aria-selected'], 'true')
   assert.ok(memoryRow(root, 'PA'))
   for (const title of ['基本', '记忆整理', '模型', '用量', '高级']) assert.ok(!cards(root).includes(title), `记忆标签里不该有：${title}`)
   assert.equal(byLabel(root, '使用长期记忆'), undefined)
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   assert.deepEqual(cards(root), ['基本', '记忆整理', '模型', '用量', '高级'])
   assert.equal(memoryRow(root, 'PA'), undefined)
   await showTab(root, '记忆')
@@ -32,7 +32,7 @@ test('切换标签不丢失设置里还没保存的输入', async t => {
   await expandConfig(root)
   await input(section(root, '高级'), '每日用量上限', '7000')
   await showTab(root, '记忆')
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   assert.equal(fold(section(root, '高级')).props['aria-expanded'], 'true')
   assert.equal(byLabel(section(root, '高级'), '每日用量上限').props.value, '7000')
 })
@@ -40,7 +40,7 @@ test('切换标签不丢失设置里还没保存的输入', async t => {
 test('基本：总开关与记忆方式', async t => {
   const { root, store } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = () => section(root, '基本')
   assert.equal(byLabel(card(), '使用长期记忆').props['aria-checked'], 'true')
   assert.deepEqual(findAll(byLabel(card(), '记忆方式'), node => node.tag === 'option').map(textOf), ['自动记住', '仅在我要求时记住'])
@@ -52,7 +52,7 @@ test('基本：总开关与记忆方式', async t => {
 test('记忆整理：标题右侧一行小字显示上次整理的时间和结果，卡片里有“立即整理”和整理记录入口', async t => {
   const { root } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = section(root, '记忆整理')
   const head = byClass(card, 'jzt-mem-card-head')[0]
   assert.ok(head, '卡片标题行')
@@ -68,7 +68,7 @@ const statValue = node => textOf(byClass(node, 'jzt-mem-stat-value')[0]).trim()
 test('用量：今天和本月两个数字卡片，数字取插件返回的合计；今天的卡片带每日上限和进度条，四项分项直接可见', async t => {
   const { root } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = section(root, '用量')
   assert.equal(fold(card), undefined, '用量不再收起')
   const today = stat(card, '今天'), month = stat(card, '本月')
@@ -81,7 +81,7 @@ test('用量：今天和本月两个数字卡片，数字取插件返回的合�
   assert.equal(warned(meter(today)), false)
   const reported = open(t, { store: createStore([], { settings: { ...SETTINGS, usage: { today: { ...parts(1, 2, 3, 4), total: 77 }, month: parts(1, 2, 3, 4) } } }) })
   await settle()
-  await showTab(reported.root, '设置')
+  await showTab(reported.root, '配置')
   assert.equal(statValue(stat(section(reported.root, '用量'), '今天')), '77')
 })
 
@@ -90,7 +90,7 @@ test('今天的用量超过每日上限的 80% 时，今天的卡片和进度条
   const over = open(t, { store: createStore([], { settings: { ...SETTINGS, dailyLimit: 1000, usage: usage(801) } }) })
   const edge = open(t, { store: createStore([], { settings: { ...SETTINGS, dailyLimit: 1000, usage: usage(800) } }) })
   await settle()
-  await showTab(over.root, '设置'); await showTab(edge.root, '设置')
+  await showTab(over.root, '配置'); await showTab(edge.root, '配置')
   const today = page => stat(section(page.root, '用量'), '今天')
   assert.equal(warned(meter(today(over))), true)
   assert.ok(String(today(over).props.class).includes('jzt-mem-stat-warn'))
@@ -102,7 +102,7 @@ test('模型：只有辅助模型可选；没有向量检索的折叠行、开�
   const store = createStore([], { settings: SETTINGS, models: [{ provider: 'alpha', name: 'Alpha 云', models: [{ id: 'a1', name: 'Alpha 一号' }] }] })
   const { root } = open(t, { store })
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = section(root, '模型')
   assert.ok(byLabel(card, '辅助请求使用的模型'))
   assert.equal(findAll(card, node => node.tag === 'button' && 'aria-expanded' in node.props).length, 0, '模型卡片不该有折叠行')
@@ -113,7 +113,7 @@ test('模型：只有辅助模型可选；没有向量检索的折叠行、开�
 test('高级：默认收起，摘要写“更多配置”；展开后可编辑每日用量上限、空闲时间和整理时段', async t => {
   const { root, store } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const card = () => section(root, '高级')
   assert.equal(fold(card()).props['aria-expanded'], 'false')
   assert.equal(summary(card()), '更多配置')

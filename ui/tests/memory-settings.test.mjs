@@ -57,7 +57,7 @@ test('过期的临时记忆显示已停用，只保留编辑和忘记；手动�
 test('总开关与记忆方式显示已保存的值，切换后按插件返回的值显示', async t => {
   const { root, store } = open(t)
   await settle()
-  await showTab(root, '设置')
+  await showTab(root, '配置')
   const mode = byLabel(root, '记忆方式')
   assert.deepEqual(findAll(mode, node => node.tag === 'option').map(textOf), ['自动记住', '仅在我要求时记住'])
   assert.equal(mode.props.value, 'auto')
@@ -216,7 +216,7 @@ test('导出：把插件导出的内容保存为文件', async t => {
   await settle()
   await click(root, '导出')
   assert.equal(saved.length, 1)
-  assert.equal(saved[0][0], '小智的长期记忆.json')
+  assert.equal(saved[0][0], '助手的长期记忆.json')
   assert.deepEqual(saved[0][1].items.map(entry => entry.content), ['回复先给结论 U2'])
 })
 

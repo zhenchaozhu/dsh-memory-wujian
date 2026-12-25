@@ -1,0 +1,52 @@
+/* The page inside DeepSeek Harness: map the page's agreed CSS variables to the host's alias tokens.
+ * Colours stay theme-aware; a literal colour appears only as a var() fallback. */
+.jzt-mem-theme {
+  --accent: var(--dsw-alias-brand-primary);
+  --accent-hover: var(--dsw-alias-button-primary-hover, var(--dsw-alias-brand-primary));
+  --text: var(--dsw-alias-label-primary);
+  --muted: var(--dsw-alias-label-secondary);
+  --text-disabled: var(--dsw-alias-state-idle-primary);
+  --line: var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l1));
+  --page: var(--dsw-alias-bg-base);
+  --surface: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1));
+  --soft: var(--dsw-alias-bg-module-platform, var(--dsw-alias-bg-layer-2));
+  --danger: var(--dsw-alias-state-error-primary);
+  --danger-soft: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, var(--dsw-alias-bg-layer-2));
+  --warning-text: var(--dsw-alias-state-warn-primary);
+  --warning-soft: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 12%, var(--dsw-alias-bg-layer-2));
+  --jzt-mem-overlay: var(--dsw-alias-bg-mask-1, rgb(0 0 0 / 0.32));
+}
+.jzt-mem-theme .jzt-mem-title { font-size: 18px; font-weight: 500; line-height: 28px; }
+.jzt-mem-theme .jzt-mem-card { border-radius: var(--dsw-radius-xl, 12px); }
+.jzt-mem-dsh { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.jzt-mem-dsh-notice {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-overlay);
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+}
+.jzt-mem-dsh-notice-error {
+  border-color: var(--dsw-alias-state-error-primary);
+  color: var(--dsw-alias-state-error-primary);
+}
+.jzt-mem-dsh-notice-close {
+  flex: none;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}

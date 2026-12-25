@@ -23,6 +23,28 @@ test('Desktop uses a profile-specific store when no account home is supplied', t
   assert.ok(existsSync(join(home, 'memory', 'memory.db')))
 })
 
+test('DeepSeek Harness 的 profileContext 目录优先于 DSH_PROFILE_DIR 环境变量', t => {
+  const contextDir = mkdtempSync(join(tmpdir(), 'memory-profile-context-'))
+  const envDir = mkdtempSync(join(tmpdir(), 'memory-profile-env-'))
+  const previous = process.env.DSH_PROFILE_DIR
+  const home = join(contextDir, 'dsh-memory-wujian')
+  t.after(() => {
+    if (previous === undefined) delete process.env.DSH_PROFILE_DIR
+    else process.env.DSH_PROFILE_DIR = previous
+    closeStore(home)
+    rmSync(contextDir, { recursive: true, force: true })
+    rmSync(envDir, { recursive: true, force: true })
+  })
+  process.env.DSH_PROFILE_DIR = envDir
+  apply({
+    get: name => name === 'profileContext' ? { dir: contextDir } : undefined,
+    on() {}, effect() {}, tools: { register() {} },
+    systemPrompt: { section() {}, getSectionOrder: () => 1 },
+  }, {})
+  assert.ok(existsSync(join(home, 'memory', 'memory.db')))
+  assert.equal(existsSync(join(envDir, 'dsh-memory-wujian')), false)
+})
+
 // Workspace items reach the model through the working set (relevance.test.mjs), never this section.
 test('system prompt section carries account-wide preferences only, in every workspace', t => {
   const home = mkdtempSync(join(tmpdir(), 'memory-plugin-'))

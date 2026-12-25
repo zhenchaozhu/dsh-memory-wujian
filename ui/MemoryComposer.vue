@@ -30,7 +30,7 @@ const value = event => event.target.value
 <template>
   <section class="jzt-mem-card">
     <div class="jzt-mem-card-head"><h3 class="jzt-mem-card-title">添加记忆</h3></div>
-    <textarea class="jzt-mem-input" :rows="open ? 3 : 2" maxlength="500" aria-label="要记住的内容" placeholder="写下希望小智长期记住的内容，例如：回复先给结论再展开"
+    <textarea class="jzt-mem-input" :rows="open ? 3 : 2" maxlength="500" aria-label="要记住的内容" placeholder="写下希望助手长期记住的内容，例如：回复先给结论再展开"
       :value="draft.content" @input="draft.content = value($event)" @focus="open = true"></textarea>
     <template v-if="open">
       <MemoryFields :draft="draft"/>
