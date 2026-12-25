@@ -17,7 +17,56 @@
   --jzt-mem-overlay: var(--dsw-alias-bg-mask-1, rgb(0 0 0 / 0.32));
 }
 .jzt-mem-theme .jzt-mem-title { font-size: 18px; font-weight: 500; line-height: 28px; }
-.jzt-mem-theme .jzt-mem-card { border-radius: var(--dsw-radius-xl, 12px); }
+.jzt-mem-theme .jzt-mem-card { border-width: 0.5px; border-radius: var(--dsw-radius-xl, 12px); }
+.jzt-mem-theme .jzt-mem-item,
+.jzt-mem-theme .jzt-mem-archived,
+.jzt-mem-theme .jzt-mem-pair { border-width: 0.5px; border-color: var(--dsw-alias-border-l3, var(--line)); }
+.jzt-mem-theme .jzt-mem-primary,
+.jzt-mem-theme .jzt-mem-secondary,
+.jzt-mem-theme .jzt-mem-danger-button {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 18px;
+  border-radius: 8px;
+}
+.jzt-mem-theme .jzt-mem-text-button,
+.jzt-mem-theme .jzt-mem-link {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.jzt-mem-theme .jzt-mem-secondary { border-width: 0.5px; }
+.jzt-mem-theme .jzt-mem-input {
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+}
+.jzt-mem-theme .jzt-mem-input::placeholder { color: var(--dsw-alias-label-tertiary); }
+.jzt-mem-theme .jzt-mem-input:focus { border-color: var(--dsw-alias-state-business-primary); }
+.jzt-mem-theme .jzt-mem-input:not(textarea) {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 14px;
+  line-height: 22px;
+}
+.jzt-mem-theme .jzt-mem-toolbar .jzt-mem-input {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 20px;
+  border-radius: 8px;
+}
+.jzt-mem-theme .jzt-mem-toolbar select { max-width: 160px; }
+.jzt-mem-theme textarea.jzt-mem-input { min-height: 52px; padding: 4px 10px; font-size: 14px; line-height: 22px; }
+.jzt-mem-theme .jzt-mem-switch { width: 36px; height: 20px; border-radius: 10px; }
+.jzt-mem-theme .jzt-mem-knob { top: 2px; left: 2px; width: 16px; height: 16px; }
+.jzt-mem-theme .jzt-mem-on .jzt-mem-knob { left: 18px; }
 .jzt-mem-dsh { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .jzt-mem-dsh-notice {
   position: sticky;

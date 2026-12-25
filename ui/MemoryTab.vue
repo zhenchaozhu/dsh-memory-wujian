@@ -66,7 +66,7 @@ function created() {
 const relay = { onNotify: message => emit('notify', message), onFailed: error => emit('failed', error), onOpenSource: id => emit('open-source', id) }
 </script>
 <template>
-  <section class="jzt-mem-card">
+  <section class="jzt-mem-card jzt-mem-search-card">
     <div class="jzt-mem-card-head">
       <h3 class="jzt-mem-card-title">搜索记忆</h3>
     </div>

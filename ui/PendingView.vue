@@ -50,12 +50,12 @@ const meta = item => [scopeLabel(item), durabilityLabel(item)].join(' · ')
       <div class="jzt-mem-columns">
         <div class="jzt-mem-side">
           <span class="jzt-mem-side-title">原记忆</span>
-          <strong class="jzt-mem-content">{{ entry.original?.content ?? '原记忆已在凭据清理时移除' }}</strong>
+          <strong class="jzt-mem-content" :title="entry.original?.content ?? '原记忆已在凭据清理时移除'">{{ entry.original?.content ?? '原记忆已在凭据清理时移除' }}</strong>
           <span v-if="entry.original" class="jzt-mem-meta">{{ meta(entry.original) }}</span>
         </div>
         <div class="jzt-mem-side">
           <span class="jzt-mem-side-title">新内容</span>
-          <strong class="jzt-mem-content">{{ entry.pending.content }}</strong>
+          <strong class="jzt-mem-content" :title="entry.pending.content">{{ entry.pending.content }}</strong>
           <span class="jzt-mem-meta">{{ meta(entry.pending) }}</span>
           <button v-if="entry.pending.source" type="button" class="jzt-mem-link" @click="emit('open-source', entry.pending.source)">来源会话</button>
         </div>

@@ -58,12 +58,12 @@ function destination(entry) {
     <ul class="jzt-mem-list">
       <li v-for="entry in entries" :key="entry.id" class="jzt-mem-archived">
         <div class="jzt-mem-item-body">
-          <strong class="jzt-mem-content">{{ entry.item.content }}</strong>
+          <strong class="jzt-mem-content" :title="entry.item.content">{{ entry.item.content }}</strong>
           <div class="jzt-mem-badges">
             <span class="jzt-mem-badge">{{ REASON_LABELS[entry.reason] ?? entry.reason }}</span>
             <span v-if="!autoOff && remainingLabel(entry.deleteAt, readAt)" class="jzt-mem-badge jzt-mem-badge-warn">{{ remainingLabel(entry.deleteAt, readAt) }}</span>
           </div>
-          <div class="jzt-mem-meta"><span>{{ destination(entry) }}</span><span>归档于 {{ localTime(entry.archivedAt) }}</span></div>
+          <div class="jzt-mem-meta"><span class="jzt-mem-scope" :title="destination(entry)">{{ destination(entry) }}</span><span>归档于 {{ localTime(entry.archivedAt) }}</span></div>
         </div>
         <div class="jzt-mem-item-actions">
           <button type="button" class="jzt-mem-text-button" :disabled="busy.has(entry.id)" @click="restore(entry)">恢复</button>

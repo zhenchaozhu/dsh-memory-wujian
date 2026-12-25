@@ -10,9 +10,9 @@ const pieces = computed(() => highlight(props.item.content, props.terms))
 <template>
   <li class="jzt-mem-item" :class="{ 'jzt-mem-off': item.status === 'disabled' }">
     <div class="jzt-mem-item-body">
-      <p class="jzt-mem-content"><template v-for="(piece, index) in pieces" :key="index"><mark v-if="piece.hit" class="jzt-mem-mark">{{ piece.text }}</mark><template v-else>{{ piece.text }}</template></template></p>
+      <p class="jzt-mem-content" :title="item.content"><template v-for="(piece, index) in pieces" :key="index"><mark v-if="piece.hit" class="jzt-mem-mark">{{ piece.text }}</mark><template v-else>{{ piece.text }}</template></template></p>
       <div class="jzt-mem-meta">
-        <span>{{ scopeLabel(item) }}</span>
+        <span class="jzt-mem-scope" :title="scopeLabel(item)">{{ scopeLabel(item) }}</span>
         <span>{{ ORIGIN_LABELS[item.origin] ?? item.origin }}</span>
         <span>{{ durabilityLabel(item) }}</span>
         <span>{{ usageLabel(item) }}</span>
