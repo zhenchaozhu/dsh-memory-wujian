@@ -25,6 +25,7 @@
     "extraction/",
     "consolidation/",
     "client/",
+    "docs/images/",
     "ui/dist/"
   ],
   "exports": {

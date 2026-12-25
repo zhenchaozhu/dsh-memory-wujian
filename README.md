@@ -8,6 +8,39 @@
 
 当助手把前一句保存为个人偏好、后一句保存为当前工作区的项目约定后，在项目 A 新开会话说「帮我做发布检查」，助手就能查到迁移脚本这项要求。切到项目 B，仍可沿用「先说结论」的偏好，但项目 A 的检查项不会出现在项目 B 的记忆索引里。
 
+## 界面
+
+在 Desktop 的 **设置 → 长期记忆** 中查看和管理记忆。
+
+![在 DSH 设置页中管理长期记忆](docs/images/memory-settings.png)
+
+## 在 Desktop 中安装
+
+### 从 npm 安装
+
+在 Desktop 打开 **插件 → 添加插件**，输入包名 `dsh-memory-wujian`（需要指定版本时使用 `dsh-memory-wujian@版本`），按提示安装并启用。安装完成并重启后，打开 **设置 → 长期记忆**。npm 包已包含构建好的设置页和客户端资源，不需要本地执行 `npm install` 或 `npm run build`。可以从 npm 官方源或已同步该版本的 npmmirror 安装。
+
+### 从源码安装
+
+需要 Node 24 或更高版本（插件使用 Node 内置的 `node:sqlite`）。
+
+1. 把仓库克隆到固定目录，并安装依赖、构建设置页和客户端资源：
+
+   ```bash
+   git clone https://github.com/zhenchaozhu/dsh-memory-wujian.git
+   cd dsh-memory-wujian
+   npm install
+   npm run build
+   ```
+
+2. 打开 Desktop 的 **插件 → 添加插件**，选择这个目录（其中包含 `package.json` 和 `cordis.patch.yml`）。同一 Profile 不要重复安装旧版记忆插件。
+3. 确认插件已启用。如果 Desktop 提示需要重启，按提示重启。插件通过本地目录链接安装，之后不要移动或删除该目录。
+4. 打开 **设置 → 长期记忆**，确认页面已出现。可以在页面里添加一条记忆，或新建会话请助手用 `memory` 工具保存、查询或忘记一条测试偏好。
+
+Host 插件负责记忆的存储和接口，Client 插件负责把长期记忆设置页注册到 Desktop 的「设置」中。如果设置里没有出现「长期记忆」，先确认插件已启用，并检查 `npm run build` 是否生成了 `client/client.js` 和 `ui/dist/`，然后重启 Desktop 再试。以后更新时，拉取仓库后重新执行 `npm run build`，再重启 Desktop 即可。
+
+其他产品载体仍可显式传入 `config.home`，或读取旧的回环接口与自定义元素。
+
 ## 核心优势
 
 - **减少重复说明**：把稳定的表达偏好和协作习惯保存一次，后续会话可以继续使用。临时要求以当前对话为准。
@@ -15,14 +48,6 @@
 - **区分个人与项目约定**：同一 Profile 中，个人偏好可以跨工作区使用，项目约定只在对应工作区可见。
 - **本地存储，便于核对**：启用中的记忆按领域和主题保存在 Markdown 文件里，可以直接查看。关键词检索在本地完成，无需部署向量数据库或配置嵌入模型。
 - **便于纠错和维护**：可以让助手更新或忘记指定内容。自动提取遇到冲突时，候选内容进入待确认列表，避免直接覆盖已有约定。
-
-## 在 Desktop 中安装
-
-1. 克隆 `https://github.com/zhenchaozhu/dsh-memory-wujian.git` 到固定目录。在该目录用 Node 24 或更高版本运行 `npm install` 和 `npm run build`。
-2. 打开 Desktop 的 **插件 → 添加插件**，选择含有 `package.json` 和 `cordis.patch.yml` 的本地目录。保留此目录。不要在同一 Profile 重复安装旧版记忆插件。
-3. 确认插件已启用，按提示重启。打开 **设置 → 长期记忆** 即可查看和管理记忆。新建会话，请助手用 `memory` 工具保存一条测试偏好，再开一个会话查询并忘记它。
-
-此包同时提供 Host 插件和 DeepSeek Harness Client 插件，设置页由 Client 插件注册到官方 Desktop 的「设置」中。其他产品载体仍可显式传入 `config.home`，或读取旧的回环接口与自定义元素。
 
 ## 数据与隐私
 
